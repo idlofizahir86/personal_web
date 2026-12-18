@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WM by Dopi</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#293650;--text:#edf3ff;--muted:#91a0ba;--accent:#7c9cff;--accent2:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1b2b50 0,transparent 35%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1440px;margin:auto;padding:26px}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:21px;font-weight:900;color:#10172a}
+h1{font-size:21px;margin:0;letter-spacing:-.5px}header p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.header-actions{display:flex;gap:9px}.btn{padding:10px 15px;border-radius:10px;font-weight:700;background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.primary{background:linear-gradient(135deg,#7192ff,#9477ef);color:white;border:0}.btn:hover{filter:brightness(1.12)}
+.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:start}
+.sidebar,.workspace{background:rgba(18,26,45,.92);border:1px solid var(--line);border-radius:17px}
+.sidebar{padding:18px;display:flex;flex-direction:column;gap:18px}.section{border-bottom:1px solid var(--line);padding-bottom:16px}.section:last-child{border:0;padding:0}
+.section-title{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:#aab9d3;font-weight:800;margin:0 0 12px}
+.field{margin-bottom:12px}.field:last-child{margin-bottom:0}.field label{display:flex;justify-content:space-between;gap:10px;color:#c8d3e7;font-size:12px;margin-bottom:6px}.value{color:#91aaff;font-variant-numeric:tabular-nums}
+input[type=text],select{width:100%;background:#0c1426;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--text);outline:none}
+input[type=range]{width:100%;accent-color:#8ba5ff}
+input[type=color]{width:100%;height:37px;background:#0c1426;border:1px solid var(--line);border-radius:9px;padding:4px}
+input:focus,select:focus{border-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;color:#c8d3e7;font-size:12px}
+.switch{appearance:none;width:36px;height:20px;background:#34415c;border-radius:30px;position:relative;cursor:pointer;transition:.2s}.switch:checked{background:#718fff}.switch:after{content:"";position:absolute;width:14px;height:14px;background:white;border-radius:50%;top:3px;left:3px;transition:.2s}.switch:checked:after{left:19px}
+.workspace{padding:16px;min-height:650px}.workspace-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.workspace-top strong{font-size:13px}.workspace-top span{color:var(--muted);font-size:11px}
+.canvas-wrap{min-height:560px;height:calc(100vh - 230px);max-height:850px;border:1px dashed #3a4b6b;border-radius:13px;background-color:#0c1426;background-image:linear-gradient(45deg,#111d32 25%,transparent 25%),linear-gradient(-45deg,#111d32 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#111d32 75%),linear-gradient(-45deg,transparent 75%,#111d32 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+#preview{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.empty{position:absolute;text-align:center;max-width:330px;padding:24px;color:var(--muted);pointer-events:none}.empty .upload-icon{font-size:40px;margin-bottom:10px}.empty b{display:block;color:#e7edfa;font-size:15px;margin-bottom:5px}.empty small{font-size:12px}
+.drop-active{outline:2px solid var(--accent);outline-offset:-7px}
+.workspace-bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:13px;color:var(--muted);font-size:11px}
+#fileInput{display:none}.hint{color:var(--muted);font-size:11px;margin-top:7px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr}.section{border:0}.workspace{min-height:500px}.canvas-wrap{height:60vh;min-height:350px}}
+@media(max-width:560px){.app{padding:14px}.sidebar{display:flex}.header-actions .btn{padding:9px}.workspace{padding:10px}.workspace-top{align-items:flex-start;flex-direction:column}.workspace-bottom{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">WM</div><div><h1>WM <span style="color:#9bb0ff">by Dopi</span></h1><p>Watermark your photos, your way.</p></div></div>
+ <div class="header-actions"><button class="btn" id="resetBtn">Reset</button><button class="btn primary" id="downloadBtn">↓ Export Foto</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <section class="section">
+  <h2 class="section-title">Foto</h2>
+  <button class="btn primary" id="uploadBtn" style="width:100%">＋ Pilih Foto</button>
+  <input id="fileInput" type="file" accept="image/*">
+  <div class="hint">Format gambar umum · JPG, PNG, WEBP</div>
+ </section>
+ <section class="section">
+  <h2 class="section-title">Konten watermark</h2>
+  <div class="field"><label for="watermarkText">Teks watermark</label><input id="watermarkText" type="text" value="YOUR BRAND"></div>
+  <div class="field"><label for="fontFamily">Jenis font</label><select id="fontFamily"><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option><option value="Tahoma">Tahoma</option><option value="Trebuchet MS">Trebuchet MS</option><option value="Courier New">Courier New</option><option value="Impact">Impact</option><option value="Times New Roman">Times New Roman</option></select></div>
+  <div class="grid2">
+   <div class="field"><label for="fontWeight">Ketebalan</label><select id="fontWeight"><option value="400">Regular</option><option value="500">Medium</option><option value="600">Semibold</option><option value="700" selected>Bold</option><option value="900">Black</option></select></div>
+   <div class="field"><label for="fontStyle">Gaya</label><select id="fontStyle"><option value="normal">Normal</option><option value="italic">Italic</option></select></div>
+  </div>
+  <div class="grid2">
+   <div class="field"><label for="fontSize">Ukuran <span class="value" id="fontSizeVal">34 px</span></label><input id="fontSize" type="range" min="8" max="180" value="34"></div>
+   <div class="field"><label for="fontColor">Warna</label><input id="fontColor" type="color" value="#ffffff"></div>
+  </div>
+ </section>
+ <section class="section">
+  <h2 class="section-title">Tampilan</h2>
+  <div class="field"><label for="opacity">Opacity <span class="value" id="opacityVal">25%</span></label><input id="opacity" type="range" min="1" max="100" value="25"></div>
+  <div class="field"><label for="rotation">Rotasi <span class="value" id="rotationVal">-30°</span></label><input id="rotation" type="range" min="-90" max="90" value="-30"></div>
+  <div class="field"><label for="letterSpacing">Jarak huruf <span class="value" id="letterSpacingVal">2 px</span></label><input id="letterSpacing" type="range" min="0" max="20" value="2"></div>
+  <div class="toggle-row"><label for="outline">Gunakan outline</label><input class="switch" id="outline" type="checkbox"></div>
+ </section>
+ <section class="section">
+  <h2 class="section-title">Pola berulang</h2>
+  <div class="toggle-row" style="margin-bottom:12px"><label for="repeat">Ulangi watermark memenuhi foto</label><input class="switch" id="repeat" type="checkbox" checked></div>
+  <div class="field"><label for="horizontalGap">Jarak horizontal <span class="value" id="horizontalGapVal">220 px</span></label><input id="horizontalGap" type="range" min="80" max="700" value="220"></div>
+  <div class="field"><label for="verticalGap">Jarak vertikal <span class="value" id="verticalGapVal">150 px</span></label><input id="verticalGap" type="range" min="60" max="500" value="150"></div>
+  <div class="field"><label for="offset">Pergeseran pola <span class="value" id="offsetVal">0 px</span></label><input id="offset" type="range" min="0" max="300" value="0"></div>
+ </section>
+ <section class="section">
+  <h2 class="section-title">Posisi tunggal</h2>
+  <div class="field"><label for="positionX">Posisi horizontal <span class="value" id="positionXVal">50%</span></label><input id="positionX" type="range" min="0" max="100" value="50"></div>
+  <div class="field"><label for="positionY">Posisi vertikal <span class="value" id="positionYVal">50%</span></label><input id="positionY" type="range" min="0" max="100" value="50"></div>
+ </section>
+</aside>
+<main class="workspace">
+ <div class="workspace-top"><strong>Live Preview</strong><span id="imageInfo">Belum ada foto · Preview akan tampil di sini</span></div>
+ <div class="canvas-wrap" id="dropZone">
+  <canvas id="preview"></canvas>
+  <div class="empty" id="emptyState"><div class="upload-icon">▧</div><b>Mulai dengan menambahkan foto</b><small>Klik tombol “Pilih Foto” atau tarik dan lepaskan gambar ke area ini.</small></div>
+ </div>
+ <div class="workspace-bottom"><span>Preview mengikuti hasil export dengan resolusi asli foto.</span><span>PNG / JPG · Diproses langsung di browser</span></div>
+</main>
+</div>
+</div>
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const canvas = $('preview'), ctx = canvas.getContext('2d');
+ const image = new Image(); let hasImage = false, imageURL = null;
+ const controls = ['watermarkText','fontFamily','fontWeight','fontStyle','fontSize','fontColor','opacity','rotation','letterSpacing','outline','repeat','horizontalGap','verticalGap','offset','positionX','positionY'];
+ const ranges = {
+  fontSize:['fontSizeVal',v=>v+' px'],opacity:['opacityVal',v=>v+'%'],rotation:['rotationVal',v=>v+'°'],
+  letterSpacing:['letterSpacingVal',v=>v+' px'],horizontalGap:['horizontalGapVal',v=>v+' px'],
+  verticalGap:['verticalGapVal',v=>v+' px'],offset:['offsetVal',v=>v+' px'],
+  positionX:['positionXVal',v=>v+'%'],positionY:['positionYVal',v=>v+'%']
+ };
+ function updateLabels(){Object.entries(ranges).forEach(([id,[out,format]])=>$(out).textContent=format($(id).value));}
+ function spacedTextWidth(text){let width=0;for(const c of text)width+=ctx.measureText(c).width+Number($('letterSpacing').value);return Math.max(0,width-Number($('letterSpacing').value));}
+ function drawText(text,x,y){
+  ctx.save();ctx.translate(x,y);ctx.rotate(Number($('rotation').value)*Math.PI/180);
+  const size=Number($('fontSize').value);
+  ctx.font=`${$('fontStyle').value} ${$('fontWeight').value} ${size}px "${$('fontFamily').value}"`;
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.globalAlpha=Number($('opacity').value)/100;
+  ctx.fillStyle=$('fontColor').value;
+  if($('outline').checked){ctx.lineWidth=Math.max(1,size*.045);ctx.strokeStyle=$('fontColor').value;ctx.strokeText(text,0,0);}
+  const spacing=Number($('letterSpacing').value);
+  if(spacing===0)ctx.fillText(text,0,0);
+  else {let total=spacedTextWidth(text),cursor=-total/2;for(const char of text){const w=ctx.measureText(char).width;ctx.fillText(char,cursor+w/2,0);cursor+=w+spacing;}}
+  ctx.restore();
+ }
+ function render(){
+  updateLabels();
+  if(!hasImage)return;
+  canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+  ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0);
+  const text=$('watermarkText').value.trim();if(!text)return;
+  const sx=canvas.width*Number($('positionX').value)/100,sy=canvas.height*Number($('positionY').value)/100;
+  if($('repeat').checked){
+   const gx=Number($('horizontalGap').value),gy=Number($('verticalGap').value),offset=Number($('offset').value);
+   // Draw beyond canvas edges so rotated marks are not clipped at the borders.
+   const reach=Math.max(canvas.width,canvas.height);
+   let row=0;
+   for(let y=-reach;y<canvas.height+reach;y+=gy,row++){
+    const shift=(row%2?gx/2:0)+offset;
+    for(let x=-reach+shift;x<canvas.width+reach;x+=gx)drawText(text,x,y);
+   }
+  }else drawText(text,sx,sy);
+  $('emptyState').style.display='none';
+ }
+ function loadFile(file){
+  if(!file||!file.type.startsWith('image/'))return;
+  if(imageURL)URL.revokeObjectURL(imageURL);
+  imageURL=URL.createObjectURL(file);
+  image.onload=()=>{hasImage=true;$('imageInfo').textContent=`${image.naturalWidth} × ${image.naturalHeight} px · ${file.name}`;render();};
+  image.src=imageURL;
+ }
+ $('uploadBtn').addEventListener('click',()=>$('fileInput').click());
+ $('fileInput').addEventListener('change',e=>loadFile(e.target.files[0]));
+ controls.forEach(id=>$(id).addEventListener('input',render));
+ $('downloadBtn').addEventListener('click',()=>{
+  if(!hasImage){alert('Tambahkan foto terlebih dahulu.');return;}
+  render();const a=document.createElement('a');a.download='foto-watermark.png';a.href=canvas.toDataURL('image/png');a.click();
+ });
+ $('resetBtn').addEventListener('click',()=>{
+  const defaults={watermarkText:'YOUR BRAND',fontFamily:'Arial',fontWeight:'700',fontStyle:'normal',fontSize:34,fontColor:'#ffffff',opacity:25,rotation:-30,letterSpacing:2,outline:false,repeat:true,horizontalGap:220,verticalGap:150,offset:0,positionX:50,positionY:50};
+  Object.entries(defaults).forEach(([id,v])=>$(id).type==='checkbox'?$(id).checked=v:$(id).value=v);render();
+ });
+ const zone=$('dropZone');
+ ['dragenter','dragover'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.add('drop-active');}));
+ ['dragleave','drop'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.remove('drop-active');}));
+ zone.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+ updateLabels();
+})();
+</script>
+</body>
+</html>

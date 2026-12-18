@@ -4,268 +4,208 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dopi-Do - Register</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
         }
 
         body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #6a11cb, #2575fc);
-            color: white;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            flex-direction: column;
+            min-height: 100vh;
+            /* Background full screen */
+            background: url('nexora/bg_regist.png') center center / cover no-repeat fixed;
+        }
+
+        /* Card form registrasi - full screen */
+        .wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+        .form-box {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            background: rgba(255, 255, 255, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .form-box h2 {
+            font-size: 2em;
+            color: #000;
             text-align: center;
         }
 
-        .container {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 2rem;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            max-width: 400px;
+        .input-box {
+            position: relative;
             width: 100%;
+            height: 50px;
+            border-bottom: 2px solid #000;
+            margin: 25px 0;
         }
 
-        h1 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
+        .input-box label {
+            position: absolute;
+            top: 50%;
+            left: 5px;
+            transform: translateY(-50%);
+            color: #000;
+            font-weight: 500;
+            pointer-events: none;
+            transition: .5s;
         }
 
-        input {
+        .input-box input:focus~label,
+        .input-box input:valid~label {
+            top: -5px;
+        }
+
+        .input-box input {
             width: 100%;
-            padding: 0.75rem;
-            margin-bottom: 1rem;
+            height: 100%;
+            background: transparent;
             border: none;
-            border-radius: 8px;
-            font-size: 1rem;
+            outline: none;
+            font-size: 1em;
+            color: #000;
+            font-weight: 600;
+            padding: 0 35px 0 5px;
         }
 
-        button {
-            background: white;
-            color: #2575fc;
-            padding: 0.75rem;
+        .input-box .icon {
+            position: absolute;
+            right: 8px;
+            font-size: 1.2rem;
+            color: #000;
+            line-height: 47px;
+        }
+
+        .btn {
+            width: 100%;
+            height: 45px;
+            background: #000;
             border: none;
-            border-radius: 8px;
-            font-size: 1rem;
+            outline: none;
+            border-radius: 6px;
             cursor: pointer;
-            width: 100%;
-            transition: background 0.3s ease;
+            font-size: 1em;
+            color: #fff;
+            font-weight: 500;
+            transition: background .3s ease;
         }
 
-        button:hover {
-            background: #f0f0f0;
+        .btn:hover {
+            background: #333;
         }
 
-        .message {
-            margin-top: 1rem;
-            font-size: 0.9rem;
+        .login-register {
+            font-size: .9em;
+            color: #000;
+            text-align: center;
+            font-weight: 500;
+            margin: 20px 0 0;
         }
 
-        .message a {
-            color: #ffdd57;
+        .login-register a {
+            color: #000;
             text-decoration: none;
+            font-weight: 600;
         }
 
-        .message a:hover {
+        .login-register a:hover {
             text-decoration: underline;
+        }
+
+        .icon-close {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 45px;
+            height: 45px;
+            background: #000;
+            font-size: 2em;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-top-right-radius: 18px;
+            border-bottom-left-radius: 18px;
+            cursor: pointer;
+            z-index: 1;
+        }
+
+        @media (max-width: 480px) {
+            .form-box {
+                padding: 30px 20px;
+            }
+
+            .form-box h2 {
+                font-size: 1.5em;
+            }
         }
     </style>
 </head>
 <body>
-    
-    <body>
+    <div class="wrapper">
+        <div class="form-box">
+            <a href="index.html" class="icon-close"><ion-icon name="close-outline"></ion-icon></a>
 
-    
-        <div class="container">
-            <a href="index.html"><span class="icon-close"><ion-icon name="close-outline"></ion-icon></span></a>
-        
-        <h2>Registration to Dopi-Do</h2>
-        
-        <div class="input-box">
-            <span class="icon"><i class='bx bx-user'></i></span>
-            <input id="name" name="name" type="text" required>
-            <label>Nama Lengkap</label>
+            <h2>Registration to Dopi-Do</h2>
+
+            <div class="input-box">
+                <span class="icon"><ion-icon name="person-outline"></ion-icon></span>
+                <input id="name" name="name" type="text" required>
+                <label>Nama Lengkap</label>
+            </div>
+
+            <div class="input-box">
+                <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+                <input id="email" name="email" type="email" required>
+                <label>Email</label>
+            </div>
+
+            <div class="input-box">
+                <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+                <input id="password" name="password" type="password" required>
+                <label>Password</label>
+            </div>
+
+            <button type="submit" id="registerBtn" class="btn">Register</button>
+
+            <div class="login-register">
+                <p>Already have an account? <a href="login.html">Login</a></p>
+            </div>
         </div>
-        
-        <div class="input-box">
-            <span class="icon"><i class='bx bx-envelope'></i></span>
-            <input  id="email" name="email" type="email" required>
-            <label>Email</label>
-        </div>
-        <div class="input-box">
-            <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
-            <input  id="password" name="password" type="password" required>
-            <label>Password</label>
-        </div>
-       <button type="submit" id="registerBtn" class="btn">Register</button></a>
-        <div class="login-register">
-          <p>Already have an account?<a href="login.html" class="register-link"><button class="btn">Login</button>
-            
-           </a>
-          </p>
-         </div>
-        </div>
-        
-        
-        </body>
+    </div>
 
         <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
         <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 
-        <style>
-            @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
-            *{
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-                font-family: 'Poppins', sans-serif;
-            }
-
-            body{
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                flex-direction: column;
-                min-height: 100vh;
-            }
-
-            .wrapper{
-                position: relative;
-                width: 400px;
-                height: 530px;
-                background-color: transparent;
-                border: 2px solid rgba(255, 255, 255, .5);
-                backdrop-filter: blur(20px);
-                border-radius: 20px;
-                box-shadow: 0 0 30px rgba(0, 0, 0, .5);
-                margin: auto;
-                margin-top: 150px;
-                padding: 40px;
-                overflow: hidden;
-            }
-            .wrapper h2{
-                font-size: 2em;
-                color: #000;
-                text-align: center;
-
-            }
-            .input-box{
-                position: relative;
-                width: 100%;
-                height: 50px;
-                border-bottom: 2px solid #000;
-                margin: 30px 0;
-
-            }
-            .input-box label {
-                position: absolute;
-                top: 50%;
-                left: 5px;
-                transform: translateY(-50%);
-                color: #000;
-                font-weight: 500;
-                pointer-events: none;
-                transition: .5s;
-            }
-            .input-box input:focus~label,
-            .input-box input:valid~label{
-                top: -5px;
-            }
-            .input-box input{
-                width: 100%;
-                height: 100%;
-                background: transparent;
-                border: none;
-                outline: none;
-                font-size: 1em;
-                color: #000;
-                font-weight: 600;
-                padding: 0 35px 0 5px;
-            }
-            .input-box .icon{
-                position: absolute;
-                right: 8px;
-                font-size: 1.2rem;
-                color: #000;
-                line-height: 57px;
-            }
-
-            .remember-forgot {
-                font-size: .9em;
-                color: #000;
-                font-weight: 500;
-                margin: -15px 0 15px;
-                display: flex;
-                justify-content: space-between;
-            }
-            .remember-forgot label input {
-                accent-color: #000;
-                margin-right: 3px;
-
-            }
-            .remember-forgot a {
-                color: #000;
-                text-decoration: none;
-            }
-
-            .remember-forgot a:hover{
-                text-decoration: underline;
-            }
-
-            .btn{
-                width: 100%;
-                height: 45px;
-                background: #000;
-                border: none;
-                outline: none;
-                border-radius: 6px;
-                cursor: pointer;
-                font-size: 1em;
-                color: #fff;
-                font-weight: 500;
-            }
-
-            .login-register{
-                font-size: .9em;
-                color: #000;
-                text-align: center;
-                font-weight: 500;
-                margin: 25px 0 10px;
-
-            }
-
-            .login-register p a{
-                color: #000;
-                text-decoration: none;
-                font-weight: 600;
-            }
-
-            .login-register p a:hover{
-                text-decoration: underline;
-            }
-            .icon-close{
-                position: absolute;
-                top: 0;
-                right: 0;
-                width: 45px;
-                height: 45px;
-                background: #000;
-                font-size: 2em;
-                color: #fff;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                border-bottom-left-radius: 20px;
-                cursor: pointer;
-                z-index: 1;
-            }
-        </style>
         <!-- SweetAlert2 CSS -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 

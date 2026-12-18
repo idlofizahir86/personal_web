@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scraper Laporan Berita - SeruyanNews</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+</head>
+<body>
+  <!-- Layar Kunci Token -->
+  <section id="authGate" class="auth-wrapper">
+    <div class="auth-card">
+      <h1>Akses Terbatas</h1>
+      <p class="subtitle">Masukkan token akses untuk membuka halaman laporan berita SeruyanNews.</p>
+
+      <form id="tokenForm">
+        <label for="tokenInput">Token Akses</label>
+        <input
+          type="password"
+          id="tokenInput"
+          placeholder="Masukkan token..."
+          autocomplete="off"
+          required
+        />
+        <div id="authError" class="error-text" hidden>Token salah. Silakan coba lagi.</div>
+        <button type="submit" class="primary full-width">Masuk</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Konten Utama -->
+  <main id="appContent" class="container" hidden>
+    <header class="top-bar">
+      <div>
+        <h1>Rekap Berita SeruyanNews (WP REST API)</h1>
+        <p class="subtitle">Filter kategori, topik, multi-tag (include &amp; exclude), serta rentang tanggal untuk laporan pengiklan.</p>
+      </div>
+      <button type="button" id="btnLogout">Kunci Halaman</button>
+    </header>
+
+    <section class="card">
+      <div class="grid">
+        <div>
+          <label for="catSelect">Kategori (Categories)</label>
+          <select id="catSelect">
+            <option value="">-- Semua Kategori --</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="topicSelect">Topik Berita (NewsTopic)</label>
+          <select id="topicSelect">
+            <option value="">-- Semua Topik --</option>
+            <option value="1122" selected>Pemkab Seruyan (ID: 1122)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="afterDate">Dari Tanggal (Opsional)</label>
+          <input type="date" id="afterDate" />
+        </div>
+
+        <div>
+          <label for="beforeDate">Sampai Tanggal (Opsional)</label>
+          <input type="date" id="beforeDate" />
+        </div>
+
+        <div>
+          <label for="dateFormatSelect">Format Tanggal Tayang</label>
+          <select id="dateFormatSelect">
+            <option value="DD MMMM YYYY" selected>16 November 2026</option>
+            <option value="DD MMM YYYY">16 Nov 2026</option>
+            <option value="DD MMM YYYY, HH.mm">16 Nov 2026, 17.02</option>
+            <option value="DD MMMM YYYY, HH.mm">16 November 2026, 17.02</option>
+            <option value="DD/MM/YYYY">16/11/2026</option>
+            <option value="YYYY-MM-DD">2026-11-16</option>
+            <option value="custom">Kustom Sendiri...</option>
+          </select>
+          <input
+            type="text"
+            id="customDateFormatInput"
+            class="custom-format-input"
+            placeholder="Contoh: DD MMM YYYY, HH.mm"
+            value="DD MMM YYYY, HH.mm"
+            hidden
+          />
+          <div class="hint">Token: DD (tgl), MMM (Nov), MMMM (November), YYYY, HH.mm (jam.menit).</div>
+        </div>
+      </div>
+
+      <!-- Multi-Select Tag Include & Exclude dengan Pencarian -->
+      <div class="tag-grid">
+        <div class="tag-box">
+          <div class="tag-box-header">
+            <label for="includeTagSearch">Ambil Tag Tertentu (Bisa Lebih dari 1)</label>
+            <button type="button" class="link-btn" data-clear="include">Reset</button>
+          </div>
+          <input
+            type="search"
+            id="includeTagSearch"
+            class="tag-search"
+            placeholder="Ketik nama tag untuk mencari..."
+          />
+          <div id="includeSelectedChips" class="chips-area"></div>
+          <div id="includeTagList" class="tag-list">Memuat tag...</div>
+          <div class="hint">Kosongkan jika tidak ingin membatasi ke tag tertentu.</div>
+        </div>
+
+        <div class="tag-box">
+          <div class="tag-box-header">
+            <label for="excludeTagSearch">Kecualikan Tag (Misal: DPRD)</label>
+            <button type="button" class="link-btn" data-clear="exclude">Reset</button>
+          </div>
+          <input
+            type="search"
+            id="excludeTagSearch"
+            class="tag-search"
+            placeholder="Cari tag yang ingin dikecualikan (contoh: dprd)..."
+          />
+          <div id="excludeSelectedChips" class="chips-area"></div>
+          <div id="excludeTagList" class="tag-list">Memuat tag...</div>
+          <div class="hint">Berita yang memiliki tag di sini tidak akan ikut terambil.</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="btnFetch" class="primary">Ambil Data Berita</button>
+        <button type="button" id="btnExport" disabled>Download Excel (.xlsx)</button>
+        <span id="statusText" class="status">Menunggu akses...</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 60px;">No</th>
+            <th style="width: 170px;">Tanggal Tayang</th>
+            <th>Judul Berita</th>
+            <th>Link Berita</th>
+          </tr>
+        </thead>
+        <tbody id="resultBody">
+          <tr><td colspan="4" class="empty">Klik "Ambil Data Berita" untuk memuat data.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
